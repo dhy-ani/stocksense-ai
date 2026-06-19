@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "StockSense AI",
+  "version": "0.1.0",
+  "description": "Research-backed stock claim verification",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["http://localhost:8000/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+}
